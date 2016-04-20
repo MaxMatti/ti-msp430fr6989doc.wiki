@@ -8,6 +8,9 @@ Please make sure you set `LCDON` **AFTER THE INITIALIZATION**!
 
 - [Initialization](#initialization)
 - [Segment Mapping](#segment-mapping)
+  - [General Characters](#general-characters)
+  - [Special Characters](#special-characters)
+  - [Top Row](#top-row)
 
 ## Initialization
 The following MSP430 settings are used by the default program the launchpad is shipped with.
