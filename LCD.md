@@ -2,6 +2,8 @@
 
 The TI-MSP430FR6989 Launchpad features the FH-11138P segmented LCD.
 
+Please make sure you set `LCDON` **AFTER THE INITIALIZATION**!
+
 ## Initialization
 The following MSP430 settings are used by the default program the launchpad is shipped with.
 
@@ -28,18 +30,21 @@ The following MSP430 settings are used by the default program the launchpad is s
 
 ### LCD_C Port Control Register 0 (LCDCPCTL0)
 
-- Pins S0-S15 are LCD functions
-- `LCDCPCTL0 = 0xFFFF`
+Pins S0-S15 are LCD functions.
+
+`LCDCPCTL0 = 0xFFFF`
 
 ### LCD_C Port Control Register 1 (LCDCPCTL1)
 
-- All pins S16-S31 except S22-S25 are LCD functions
-- `LCDCPCTL1 = 0xFC3F`
+All pins S16-S31 except S22-S25 are LCD functions.
+
+`LCDCPCTL1 = 0xFC3F`
 
 ### LCD_C Port Control Register 2 (LCDCPCTL2)
 
-- Pins S32-S43 are LCD functions, S44-S47 are not
-- `LCDCPCTL2 = 0x0FFF`
+Pins S32-S43 are LCD functions, S44-S47 are not.
+
+`LCDCPCTL2 = 0x0FFF`
 
 ### LCD_C Charge Pump Control Register (LCDCCPCTL)
 
