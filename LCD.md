@@ -24,7 +24,7 @@ The following MSP430 settings are used by the default program the launchpad is s
 
 ### LDC_C Voltage Control Register (LCDCVCTL)
 
-- Charge pump voltage select: 1000b (`VLCD_8`)
+- Charge pump voltage select: 1000b (`VLCD3 == VLCD_8`)
 - V2 to V4 voltage on external Rx3 pins: false (0x0) [default]
 - V5 voltage select: V5 is VSS (0x0) [default]
 - V2 to V4 voltage select: generated internally (0x0) [default]
