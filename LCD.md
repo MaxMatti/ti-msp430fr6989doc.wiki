@@ -4,6 +4,11 @@ The TI-MSP430FR6989 Launchpad features the FH-11138P segmented LCD.
 
 Please make sure you set `LCDON` **AFTER THE INITIALIZATION**!
 
+## Content
+
+- [Initialization](#initialization)
+- [Segment Mapping](#segment-mapping)
+
 ## Initialization
 The following MSP430 settings are used by the default program the launchpad is shipped with.
 
@@ -54,3 +59,27 @@ Pins S32-S43 are LCD functions, S44-S47 are not.
 ## Segment mapping
 
 ![digit scheme](https://github.com/MaxMatti/ti-msp430fr6989doc/blob/master/doc/lcd/img/lcd.png)
+
+The LCD features 6 blocks A1-A6 to display numbers or text. These blocks map to the MSP430 memory registers as follows.
+
+| Segment Block | Memory Register D | Memory Register E  |
+| :----: | :----: | :----: |
+| A1 | LCDM10 | LCDM11 |
+| A2 | LCDM06 | LCDM07 |
+| A3 | LCDM04 | LCDM05 |
+| A4 | LCDM19 | LCDM20 |
+| A5 | LCDM15 | LCDM16 |
+| A6 | LCDM08 | LCDM09 |
+
+Each segment is mapped to a specific memory register value as shown.
+
+| Segment | Value | Segment | Value |
+| :----: | :----: | :----: | :----: |
+| D1 | 0x01 | E1 | 0x01 |
+| D2 | 0x02 | E2 | 0x02 |
+| D3 | 0x04 | E3 | 0x08 |
+| D4 | 0x08 | E4 | 0x10 |
+| D5 | 0x10 | E5 | 0x20 |
+| D6 | 0x20 | E6 | 0x40 |
+| D7 | 0x40 | E7 | 0x80 |
+| D8 | 0x80 |    |      |
