@@ -104,3 +104,5 @@ E1 of A6 is also a special character. It maps to **RX**.
 ### Top Row
 
 The top row features 6 indicators. The antenna indicator is the only special character in this row. You can find its mapping here ([Special Characters](#special-characters)).
+
+![LCD top row indicators](https://github.com/MaxMatti/ti-msp430fr6989doc/blob/master/doc/lcd/img/lcd_top_row.png)
