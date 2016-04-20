@@ -50,3 +50,7 @@ Pins S32-S43 are LCD functions, S44-S47 are not.
 
 - LCD charge pump clock synchronization: true (`LCDCPCLKSYNC`)
 - LCD charge pump disable: connected function cannot disable charge pump (0x0) [default]
+
+## Segment mapping
+
+![digit scheme](https://github.com/MaxMatti/ti-msp430fr6989doc/blob/master/doc/lcd/img/lcd.png)
