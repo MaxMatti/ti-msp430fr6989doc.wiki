@@ -71,7 +71,7 @@ The LCD features 6 blocks A1-A6 to display numbers or text. These blocks map to 
 | A5 | LCDM15 | LCDM16 |
 | A6 | LCDM8  | LCDM9  |
 
-Each segment is mapped to a specific memory register value. To display multiple segments, add the values up.
+Each segment is mapped to a specific memory register value. To display multiple segments, add up the values.
 
 | Segment | Value | Segment | Value |
 | :----: | :----: | :----: | :----: |
