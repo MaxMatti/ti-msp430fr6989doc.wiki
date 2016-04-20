@@ -58,6 +58,8 @@ Pins S32-S43 are LCD functions, S44-S47 are not.
 
 ## Segment mapping
 
+### General Characters
+
 ![digit scheme](https://github.com/MaxMatti/ti-msp430fr6989doc/blob/master/doc/lcd/img/lcd.png)
 
 The LCD features 6 blocks A1-A6 to display numbers or text. These blocks map to the MSP430 memory registers as follows.
@@ -84,25 +86,7 @@ Each segment is mapped to a specific memory register value. To display multiple 
 | D7 | 0x40 | E7 | 0x80 |
 | D8 | 0x80 |    |      |
 
-## Example Code
+### Special Characters
 
-    LCD_INIT:   
-            mov        #(VLCD_8 | LCDCPEN | VLCDREF_0), LCDCVCTL
-            mov        #0xFFFF, LCDCPCTL0
-            mov        #0xFC3F, LCDCPCTL1
-            mov        #0x0FFF, LCDCPCTL2
-            mov        #LCDCPCLKSYNC, LCDCCPCTL
-            mov        #LCDCLRM, LCDCMEMCTL
-            mov        #(LCDDIV_0 | LCDPRE_4 | LCDMX1 | LCDMX0 | LCDSON | LCDLP | LCDON), LCDCCTL0
+Each segment block A1-A6 has a special character mapped to `0x04` in the memory register E.
 
-    SAY_HI:     
-            mov.b      #0x6F, LCDM10 ; put letter "H" in A1
-            mov.b      #0x0, LCDM11 ; make sure other segments are cleared
-            mov.b      #0x9F, LCDM6 ; put letter "E" in A2
-            mov.b      #0x0, LCDM7 ; make sure other segments are cleared
-            mov.b      #0x1c, LCDM4 ; put letter "L" in A3
-            mov.b      #0x0, LCDM5 ; make sure other segments are cleared
-            mov.b      #0x1c, LCDM19 ; put letter "L" in A4
-            mov.b      #0x0, LCDM20 ; make sure other segments are cleared
-            mov.b      #0xFC, LCDM15 ; put letter "O" in A5
-            mov.b      #0x0, LCDM16 ; make sure other segments are cleared
