@@ -1,0 +1,47 @@
+# FH-11138P Segmented LCD
+
+The TI-MSP430FR6989 Launchpad features the FH-11138P segmented LCD.
+
+## Initialization
+The following MSP430 settings are used by the default program the launchpad is shipped with.
+
+### LCD_C Control Register 0 (LCDCCTL0)
+
+- LCD frequency divider: divide by 1 (`LCDDIV_0`)
+- LCD frequency pre-scaler: divide by 16 (`LCDPRE_4`)
+- Clock source select: ACLK (30 kHz to 40 kHz) (0x0) [default]
+- LCD mux rate: 4-mux (`LCDMX1 | LCDMX0`)
+- LCD segments on: all LCD segments are enabled (`LCDSON`)
+- LCD low-power waveform: low-power LCD waveforms on segment and common lines selected (`LCDLP`)
+- LCD on: true (`LCDON`)
+
+### LDC_C Voltage Control Register (LCDCVCTL)
+
+- Charge pump voltage select: 1000b (`VLCD_8`)
+- V2 to V4 voltage on external Rx3 pins: false (0x0) [default]
+- V5 voltage select: V5 is VSS (0x0) [default]
+- V2 to V4 voltage select: generated internally (0x0) [default]
+- VLCD source select: generated internally (0x0) [default]
+- Charge pump enable: true (`LCDCPEN`)
+- Charge pump reference select: internal reference voltage (`VLCDREF_0`) [default]
+- Bias select: 1/3 bias (0x0) [default]
+
+### LCD_C Port Control Register 0 (LCDCPCTL0)
+
+- Pins S0-S15 are LCD functions
+- `LCDCPCTL0 = 0xFFFF`
+
+### LCD_C Port Control Register 1 (LCDCPCTL1)
+
+- All pins S16-S31 except S22-S25 are LCD functions
+- `LCDCPCTL1 = 0xFC3F`
+
+### LCD_C Port Control Register 2 (LCDCPCTL2)
+
+- Pins S32-S43 are LCD functions, S44-S47 are not
+- `LCDCPCTL2 = 0x0FFF`
+
+### LCD_C Charge Pump Control Register (LCDCCPCTL)
+
+- LCD charge pump clock synchronization: true (`LCDCPCLKSYNC`)
+- LCD charge pump disable: connected function cannot disable charge pump (0x0) [default]
