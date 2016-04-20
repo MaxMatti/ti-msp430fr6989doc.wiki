@@ -106,3 +106,14 @@ E1 of A6 is also a special character. It maps to **RX**.
 The top row features 6 indicators. The antenna indicator is the only special character in this row. You can find its mapping here ([Special Characters](#special-characters)).
 
 ![LCD top row indicators](https://github.com/MaxMatti/ti-msp430fr6989doc/blob/master/doc/lcd/img/lcd_top_row.png)
+
+| Memory Register| Indicator | Value | Memory Register| Indicator | Value |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| LCDM3 | Exclamation Mark | 0x01 | LCDM18 | B0 | 0x10 | 
+| LCDM3 | Recording Symbol | 0x02 | LCDM18 | B1 | 0x20 |
+| LCDM3 | Heart | 0x04 | LCDM14 | B2 | 0x20 |
+| LCDM3 | Timer | 0x08 | LCDM18 | B3 | 0x40 |
+|||| LCDM14 | B4 | 0x40 |
+|||| LCDM18 | B5 | 0x80 |
+|||| LCDM14 | B6 | 0x80 |
+|||| LCDM14 | B7 | 0x10 |
