@@ -90,3 +90,17 @@ Each segment is mapped to a specific memory register value. To display multiple 
 
 Each segment block A1-A6 has a special character mapped to `0x04` in the memory register E.
 
+| Segment block | Special character (`0x04` in E) |
+| :---: | :---: |
+| A1 | Minus sign |
+| A2 | Colon |
+| A3 | Antenna |
+| A4 | Colon |
+| A5 | Degree |
+| A6 | TX |
+
+E1 of A6 is also a special character. It maps to **RX**.
+
+### Top Row
+
+The top row features 6 indicators. The antenna indicator is the only special character in this row. You can find its mapping here ([Special Characters](#special-characters)).
