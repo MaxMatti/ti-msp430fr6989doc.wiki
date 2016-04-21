@@ -11,6 +11,9 @@ Please make sure you set `LCDON` **AFTER THE INITIALIZATION**!
   - [General Characters](#general-characters)
   - [Special Characters](#special-characters)
   - [Top Row](#top-row)
+- [Blinking](#blinking)
+  - [Masking Segments](#masking-segments)
+- [Interrupts](#interrupts)
 
 ## Initialization
 The following MSP430 settings are used by the default program the launchpad is shipped with.
@@ -120,3 +123,33 @@ The top row features 6 indicators. The antenna indicator is the only special cha
 |||| LCDM18 | B5 | 0x80 |
 |||| LCDM14 | B6 | 0x80 |
 |||| LCDM14 | B7 | 0x10 |
+
+## Blinking
+
+The display driver supports LCD segment blinking. To use this feature, we need to set up the MSP registers as follows.
+
+### LCD_C Blink Control Register (LCDCBLKCTL)
+- Clock divider for blinking frequency: 1..8 (`LCDBLKDIVx, x -> 0..7`)
+- Clock pre-scaler for blinking frequency: 512..65536 (`LCDBLKPREx, x -> 0..7`)
+- Blinking mode `LCDBLKMODx' 
+  - `0`: Blinking disabled
+  - `1`: Blinking of masked segments
+  - `2`: Blinking of all segments
+  - `3`: Switching between display contents in LCDMx and LCDBMx 
+
+### Masking Segments
+
+To mask a segment it has to be active in the first place. To mask an active segment, enable it in the corresponding blinking memory register.
+- Example
+  - `mov 0xFC, LCDM10` to display the character '0' in A1
+  - `mov 0xFC, LCDBM10` to mask all segments of '0' for blinking
+
+## Interrupts
+
+**TODO:** Add int IDs.
+
+LCD events can trigger several interrupts.
+- No capacitance connected (charge pump enabled but no capacitance is connected to LCDCAP pin)
+- Blinking interrupt - segments switched on
+- Blinking interrupt - segments switched off
+- LCD frame interrupt
