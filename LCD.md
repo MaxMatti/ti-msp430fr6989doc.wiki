@@ -131,7 +131,7 @@ The display driver supports LCD segment blinking. To use this feature, we need t
 ### LCD_C Blink Control Register (LCDCBLKCTL)
 - Clock divider for blinking frequency: 1..8 (`LCDBLKDIVx, x -> 0..7`)
 - Clock pre-scaler for blinking frequency: 512..65536 (`LCDBLKPREx, x -> 0..7`)
-- Blinking mode `LCDBLKMODx' 
+- Blinking mode `LCDBLKMODx` 
   - `0`: Blinking disabled
   - `1`: Blinking of masked segments
   - `2`: Blinking of all segments
